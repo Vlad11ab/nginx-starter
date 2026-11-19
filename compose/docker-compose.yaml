@@ -15,14 +15,23 @@ services:
       start_period: 30s
     restart: unless-stopped
 
+  nginx:
+    image: nginx:1.28-alpine
+    ports:
+      - "80:80"
+    volumes:
+      - ./nginx:/etc/nginx/conf.d:ro
+    depends_on:
+      - one-user-management-api
+    restart: unless-stopped
+
   one-user-management-api:
     image: bogdandanielioan/devops-one-user-management-java:1.1
-    ports:
-      - "8111:8080"
     environment:
       SPRING_DATASOURCE_URL: "jdbc:mysql://mysql:3306/user_management_db?createDatabaseIfNotExist=true&allowPublicKeyRetrieval=true&useSSL=false"
       SPRING_DATASOURCE_USERNAME: root
       SPRING_DATASOURCE_PASSWORD: root
+      SERVER_SERVLET_CONTEXT_PATH: /users
     depends_on:
       mysql:
         condition: service_healthy
@@ -30,12 +39,11 @@ services:
 
   online-shop-api:
     image: bogdandanielioan/devops-online-shop-api-java:1.0
-    ports:
-      - "8104:8082"
     environment:
       DB_URL: "jdbc:mysql://mysql:3306/online_shop_db?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC&createDatabaseIfNotExist=true"
       DB_USERNAME: root
       DB_PASSWORD: root
+      SERVER_SERVLET_CONTEXT_PATH: /shop
     depends_on:
       mysql:
         condition: service_healthy
@@ -43,12 +51,11 @@ services:
 
   online-school-api:
     image: bogdandanielioan/devops-online-school-api-java:1.1
-    ports:
-      - "8105:8081"
     environment:
       DB_URL: "jdbc:mysql://mysql:3306/online_school_db?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC&createDatabaseIfNotExist=true"
       DB_USERNAME: root
       DB_PASSWORD: root
+      SERVER_SERVLET_CONTEXT_PATH: /school
     depends_on:
       mysql:
         condition: service_healthy
@@ -56,12 +63,11 @@ services:
 
   product-management-api:
     image: bogdandanielioan/devops-product-management-api-java:1.0
-    ports:
-      - "8106:8083"
     environment:
       SPRING_DATASOURCE_URL: "jdbc:mysql://mysql:3306/product_management_db?createDatabaseIfNotExist=true&allowPublicKeyRetrieval=true&useSSL=false"
       SPRING_DATASOURCE_USERNAME: root
       SPRING_DATASOURCE_PASSWORD: root
+      SERVER_SERVLET_CONTEXT_PATH: /product
     depends_on:
       mysql:
         condition: service_healthy
@@ -69,3 +75,7 @@ services:
 
 volumes:
   mysql_data:
+
+  #dc primesc json, dc pun la securitate myip
+  #ar trebui sa tin portul 9000 inchis/deschis?
+
