@@ -1,0 +1,37 @@
+services:
+  mysql:
+    ports:
+      - "3316:3306"
+
+  greeting-api:
+    environment:
+      SPRING_PROFILES_ACTIVE: development
+    ports:
+      - "${GREETING_PORT:-8121}:8080"
+
+  notes-api:
+    environment:
+      SPRING_PROFILES_ACTIVE: development
+    ports:
+      - "8122:8080"
+
+  files-api:
+    environment:
+      SPRING_PROFILES_ACTIVE: development
+    ports:
+      - "8123:8080"
+
+  status-api:
+    environment:
+      SPRING_PROFILES_ACTIVE: development
+    ports:
+      - "8124:8080"
+
+  adminer:
+    image: adminer:5
+    profiles: ["tools"]
+    ports:
+      - "8125:8080"
+    depends_on:
+      mysql:
+        condition: service_healthy

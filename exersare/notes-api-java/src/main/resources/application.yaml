@@ -1,0 +1,50 @@
+server:
+  port: 8080
+  forward-headers-strategy: framework
+
+spring:
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+    show-sql: false
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: UTC
+  mvc:
+    problemdetails:
+      enabled: true
+
+logging:
+  level:
+    org.springdoc.core.events.SpringDocAppInitializer: ERROR
+
+management:
+  endpoints:
+    web:
+      base-path: /
+      exposure:
+        include: health
+  endpoint:
+    health:
+      group:
+        live:
+          include: ping
+        ready:
+          include: db
+          show-details: always
+
+seed:
+  enabled: false
+  count: 5
+
+features:
+  allow-delete: true
+
+paging:
+  default-page-size: 10
+  max-page-size: 50
+
+notes:
+  max-title-length: 100

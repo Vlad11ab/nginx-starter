@@ -1,0 +1,32 @@
+{
+  "info": {
+    "name": "greeting-api",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Config",
+      "request": { "method": "GET", "url": "{{baseUrl}}/config" }
+    },
+    {
+      "name": "Health ready",
+      "request": { "method": "GET", "url": "{{baseUrl}}/health/ready" }
+    },
+    {
+      "name": "Hello",
+      "request": { "method": "GET", "url": "{{baseUrl}}/hello" }
+    },
+    {
+      "name": "Hello with name",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{baseUrl}}/hello?name=Ana",
+          "host": ["{{baseUrl}}"],
+          "path": ["hello"],
+          "query": [{ "key": "name", "value": "Ana" }]
+        }
+      }
+    }
+  ]
+}

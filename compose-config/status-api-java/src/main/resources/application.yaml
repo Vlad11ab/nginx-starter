@@ -1,0 +1,36 @@
+spring:
+  application:
+    name: status-api
+  mvc:
+    problemdetails:
+      enabled: true
+
+server:
+  port: 8080
+  forward-headers-strategy: framework
+
+http:
+  timeout-seconds: 3
+  retries: 1
+
+status:
+  show-urls: true
+
+management:
+  endpoints:
+    web:
+      base-path: /
+      exposure:
+        include: health
+  endpoint:
+    health:
+      group:
+        live:
+          include: ping
+        ready:
+          include: services
+          show-details: always
+
+logging:
+  level:
+    org.springdoc.core.events.SpringDocAppInitializer: ERROR

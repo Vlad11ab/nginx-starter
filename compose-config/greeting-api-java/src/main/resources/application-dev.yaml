@@ -1,0 +1,6 @@
+server:
+  port: 8121
+
+logging:
+  level:
+    ro.mycodeschool: DEBUG

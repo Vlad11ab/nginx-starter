@@ -1,0 +1,57 @@
+{
+  "info": {
+    "name": "status-api",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Config",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/config"
+      }
+    },
+    {
+      "name": "Health ready",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/health/ready"
+      }
+    },
+    {
+      "name": "Status",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/status"
+      }
+    },
+    {
+      "name": "Status greeting",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/status/greeting"
+      }
+    },
+    {
+      "name": "Instances",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{baseUrl}}/instances?times=6",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "instances"
+          ],
+          "query": [
+            {
+              "key": "times",
+              "value": "6"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

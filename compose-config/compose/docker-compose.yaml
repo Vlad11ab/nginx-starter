@@ -1,0 +1,84 @@
+services:
+  mysql:
+    image: mysql:8.4
+    environment:
+      MYSQL_ROOT_PASSWORD: ${DB_PASSWORD:?set DB_PASSWORD in .env}
+    volumes:
+      - mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h localhost -u root -p$$MYSQL_ROOT_PASSWORD"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+      start_period: 30s
+    restart: unless-stopped
+
+  greeting-api:
+    image: bogdandanielioan/devops-greeting-api-java:1.0
+    build: ../greeting-api-java
+    environment:
+      APP_GREETING: ${GREETING:-Hello}
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8080/health/ready"]
+      interval: 10s
+      timeout: 3s
+      retries: 3
+      start_period: 10s
+    restart: unless-stopped
+
+  notes-api:
+    image: bogdandanielioan/devops-notes-api-java:1.0
+    build: ../notes-api-java
+    env_file:
+      - notes.env
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8080/health/ready"]
+      interval: 10s
+      timeout: 3s
+      retries: 3
+      start_period: 20s
+    depends_on:
+      mysql:
+        condition: service_healthy
+    restart: unless-stopped
+
+  files-api:
+    image: bogdandanielioan/devops-files-api-java:1.0
+    build: ../files-api-java
+    environment:
+      STORAGE_PATH: /data/files
+    volumes:
+      - files_data:/data/files
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8080/health/ready"]
+      interval: 10s
+      timeout: 3s
+      retries: 3
+      start_period: 10s
+    restart: unless-stopped
+
+  status-api:
+    image: bogdandanielioan/devops-status-api-java:1.0
+    build: ../status-api-java
+    environment:
+      SERVICES_GREETING: http://greeting-api:8080
+      SERVICES_NOTES: http://notes-api:8080
+      SERVICES_FILES: http://files-api:8080
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8080/health/ready"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+    depends_on:
+      greeting-api:
+        condition: service_healthy
+      notes-api:
+        condition: service_healthy
+      files-api:
+        condition: service_healthy
+    restart: unless-stopped
+
+volumes:
+  mysql_data:
+  files_data:

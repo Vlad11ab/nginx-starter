@@ -1,0 +1,11 @@
+server:
+  port: 8124
+
+services:
+  greeting: http://localhost:8121
+  notes: http://localhost:8122
+  files: http://localhost:8123
+
+logging:
+  level:
+    ro.mycodeschool: DEBUG

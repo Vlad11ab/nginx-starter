@@ -1,0 +1,44 @@
+{
+  "info": {
+    "name": "files-api",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "fileName", "value": "salut.txt" }
+  ],
+  "item": [
+    {
+      "name": "Config",
+      "request": { "method": "GET", "url": "{{baseUrl}}/config" }
+    },
+    {
+      "name": "Health ready",
+      "request": { "method": "GET", "url": "{{baseUrl}}/health/ready" }
+    },
+    {
+      "name": "Upload file",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/files",
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            { "key": "file", "type": "file", "src": "salut.txt" }
+          ]
+        }
+      }
+    },
+    {
+      "name": "List files",
+      "request": { "method": "GET", "url": "{{baseUrl}}/api/files" }
+    },
+    {
+      "name": "Download file",
+      "request": { "method": "GET", "url": "{{baseUrl}}/api/files/{{fileName}}" }
+    },
+    {
+      "name": "Delete file",
+      "request": { "method": "DELETE", "url": "{{baseUrl}}/api/files/{{fileName}}" }
+    }
+  ]
+}

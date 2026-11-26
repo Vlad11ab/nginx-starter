@@ -1,0 +1,36 @@
+spring:
+  application:
+    name: greeting-api
+  mvc:
+    problemdetails:
+      enabled: true
+
+server:
+  port: 8080
+  forward-headers-strategy: framework
+
+app:
+  name: Greeting API
+  greeting: Hello
+  language: en
+  max-name-length: 20
+  signature: ""
+
+management:
+  endpoints:
+    web:
+      base-path: /
+      exposure:
+        include: health
+  endpoint:
+    health:
+      group:
+        live:
+          include: ping
+        ready:
+          include: ping
+          show-details: always
+
+logging:
+  level:
+    org.springdoc.core.events.SpringDocAppInitializer: ERROR
