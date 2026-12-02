@@ -76,6 +76,5 @@ services:
 volumes:
   mysql_data:
 
-  #dc primesc json, dc pun la securitate myip
-  #ar trebui sa tin portul 9000 inchis/deschis?
+
 
